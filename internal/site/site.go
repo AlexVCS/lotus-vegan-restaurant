@@ -26,14 +26,16 @@ import (
 var (
 	limeBand   = style.RegisterThemeOverride(lotustheme.LimeBand)
 	goldBand   = style.RegisterThemeOverride(lotustheme.GoldBand)
+	lotusBand  = style.RegisterThemeOverride(lotustheme.LotusBand)
+	chiliBand  = style.RegisterThemeOverride(lotustheme.ChiliBand)
 	forestBand = style.RegisterThemeOverride(lotustheme.ForestBand)
 )
 
 const (
 	siteName        = "Lotus Vegan"
-	siteDescription = "Lotus Vegan Restaurant serves peaceful, plant-based Vietnamese and Asian comfort food in Pinellas Park, Florida."
+	siteDescription = "Lotus Vegan Restaurant serves fully vegan Vietnamese and Asian comfort food in Pinellas Park, Florida. Call for pickup, order delivery, or come to the all-you-can-eat buffet every Sunday."
 	// assetVersion busts caches for the favicons and the site script.
-	assetVersion = "lv-20261018-1"
+	assetVersion = "lv-20261222-3"
 )
 
 // New declares the site: theme, layout and screens.
@@ -47,18 +49,23 @@ func New() *uiapp.App {
 	site.SetDefaultLayout(shell)
 
 	site.RegisterScreen(uiapp.NewScreen("/", &HomeScreen{}).
-		WithTitle("Plant-based Vietnamese comfort food in Pinellas Park").
+		WithTitle("Vegan Vietnamese food in Pinellas Park").
 		WithDescription(siteDescription).
 		WithStyle(HomeStyle), nil)
 	site.RegisterScreen(uiapp.NewScreen("/menu", &MenuScreen{}).
 		WithTitle("Menu").
-		WithDescription("Explore the full Lotus Vegan Restaurant menu, including Vietnamese and Asian plant-based dishes, fresh juices, smoothies, and desserts."), nil)
+		WithDescription("The full Lotus Vegan menu with prices: noodle soups, rice dishes, burgers, dim sum, fresh juices and desserts. Search it, or show only gluten-free or soy-free choices.").
+		WithStyle(MenuStyle), nil)
 	site.RegisterScreen(uiapp.NewScreen("/contact", &ContactScreen{}).
 		WithTitle("Contact").
-		WithDescription("Contact Lotus Vegan Restaurant in Pinellas Park, Florida with questions about the menu, dietary needs, or your next visit.").
+		WithDescription("Phone numbers, address and hours for Lotus Vegan Restaurant, 6575 Park Blvd N, Pinellas Park, Florida.").
 		WithStyle(ContactStyle), nil)
 	return site
 }
+
+// phudu is the heading face; every page's title is set in it, so it is
+// preloaded.
+var phudu = style.WebFont{Family: "Phudu", File: "phudu-latin", Weight: "300 900"}
 
 // HostOptions are the uihost options: head metadata, favicons, the
 // self-hosted DM Sans faces and the site script.
@@ -68,7 +75,7 @@ func HostOptions() []uihost.Option {
 		uihost.WithThemeColor("#f5f0e5"),
 		uihost.WithOpenGraph(uihost.OG{
 			Title:       "Lotus Vegan Restaurant",
-			Description: "Be vegan, make peace. Vietnamese and Asian plant-based comfort food in Pinellas Park.",
+			Description: "Be Vegan, Make Peace. Fully vegan Vietnamese and Asian comfort food in Pinellas Park.",
 			Image:       "/assets/avocado-salad.jpg",
 			Type:        "restaurant",
 		}),
@@ -77,11 +84,17 @@ func HostOptions() []uihost.Option {
 				`<link rel="icon" href="/favicon-32x32.png?v=%[1]s" type="image/png" sizes="32x32">`+
 				`<link rel="icon" href="/favicon.svg?v=%[1]s" type="image/svg+xml">`+
 				`<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=%[1]s" sizes="180x180">`, assetVersion)),
-		// DM Sans, self-hosted as two static weights (public/assets).
-		// FontFaceCSS keeps one face per family per call, so each weight
-		// is its own call; the theme's Fonts tokens name the family.
+		// DM Sans and Phudu, self-hosted (public/assets). FontFaceCSS
+		// keeps one face per family per call, so each DM Sans weight is
+		// its own call; the theme's Fonts tokens name the families.
+		// Phudu's Vietnamese letters are a second file under their own
+		// family name, used only where the restaurant's Vietnamese name is
+		// set, so other visitors' browsers never fetch it for English.
+		uihost.WithFontPreload("/assets", phudu),
 		uihost.WithCustomCSS(
-			style.FontFaceCSS("/assets", style.WebFont{Family: "DM Sans", File: "dm-sans-regular", Weight: "400"}) +
+			style.FontFaceCSS("/assets", phudu) +
+				style.FontFaceCSS("/assets", style.WebFont{Family: "Phudu Vietnamese", File: "phudu-vietnamese", Weight: "300 900"}) +
+				style.FontFaceCSS("/assets", style.WebFont{Family: "DM Sans", File: "dm-sans-regular", Weight: "400"}) +
 				style.FontFaceCSS("/assets", style.WebFont{Family: "DM Sans", File: "dm-sans-medium", Weight: "500 700"})),
 		// lotus.js carries an old "lotus-theme" choice over to
 		// gofastr.colorScheme and keeps <meta name="theme-color"> in step
@@ -111,14 +124,15 @@ func siteHeader(ctx context.Context) render.HTML {
 		Name: siteName,
 		Mark: render.Raw(lotusMark),
 		Links: []siteheader.Link{
-			{Label: "Our food", Href: "/#story"},
 			{Label: "Menu", Href: "/menu"},
-			{Label: "Visit", Href: "/#visit"},
+			{Label: "Sunday buffet", Href: "/#buffet"},
+			{Label: "Hours & location", Href: "/#visit"},
 			{Label: "Contact", Href: "/contact"},
 		},
 		Order:      order,
-		OrderLabel: "Order delivery",
-		CTA:        siteheader.Link{Label: "Call to order", Href: phones[0].Tel},
+		OrderLabel: "Delivery",
+		PanelCTA:   siteheader.Link{Label: "Call for pickup", Href: "/#order"},
+		CTA:        siteheader.Link{Label: "Order", Href: "/#order"},
 		Actions:    ui.ThemeToggle(ui.ThemeToggleConfig{Variant: ui.ThemeToggleIcon, Ctx: ctx}),
 	})
 }
@@ -131,20 +145,21 @@ func siteFooter() render.HTML {
 	return sitefooter.Render(sitefooter.Config{
 		Name:    siteName,
 		Mark:    render.Raw(lotusMark),
-		Tagline: "Nhà Hàng Chay Hoa Sen · 6575 Park Blvd N, Pinellas Park, FL 33781",
+		Tagline: "6575 Park Blvd N, Pinellas Park, FL 33781",
 		Columns: []sitefooter.Column{
-			{Title: "Order for delivery", Links: order},
-			{Title: "Navigate", Links: []sitefooter.Link{
-				{Label: "Our food", Href: "/#story"},
+			{Title: "Order delivery", Links: order},
+			{Title: "Explore", Links: []sitefooter.Link{
 				{Label: "Menu", Href: "/menu"},
-				{Label: "Visit", Href: "/#visit"},
+				{Label: "Sunday buffet", Href: "/#buffet"},
+				{Label: "Hours & location", Href: "/#visit"},
 				{Label: "Contact", Href: "/contact"},
 			}},
 			{Title: "Follow", Links: []sitefooter.Link{
 				{Label: "Instagram", Href: instagramURL, External: true},
 				{Label: "Facebook", Href: facebookURL, External: true},
+				{Label: "TikTok", Href: tiktokURL, External: true},
 			}},
 		},
-		Note: fmt.Sprintf("© %d Lotus Vegan Restaurant · Be vegan, make peace.", time.Now().Year()),
+		Note: fmt.Sprintf("© %d Lotus Vegan Restaurant. Be Vegan, Make Peace.", time.Now().Year()),
 	})
 }

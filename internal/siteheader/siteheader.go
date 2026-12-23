@@ -30,6 +30,7 @@ package siteheader
 
 import (
 	"context"
+	"strings"
 
 	"github.com/DonaldMurillo/gofastr/core-ui/html"
 	"github.com/DonaldMurillo/gofastr/core/render"
@@ -59,15 +60,17 @@ type Config struct {
 	// SVG is the shape that needs nothing else. Zero draws none.
 	Mark  render.HTML
 	Links []Link
-	// CTA is the call to action: a small button at the end of the bar
-	// on wide screens, a full-width one at the foot of the phone menu.
+	// CTA is the call to action: a small button in the bar at every width
+	// and a full-width one at the foot of the phone menu.
 	// A zero CTA draws none.
 	CTA Link
+	// PanelCTA replaces CTA at the foot of the phone menu, where the
+	// delivery links above it make a bare "Order" unclear. Zero uses CTA.
+	PanelCTA Link
 	// Actions stay in the bar at every width (the theme toggle).
 	Actions render.HTML
-	// Order are the delivery services: icon buttons in the bar on wide
-	// screens, labelled buttons in the phone menu. Each opens in a new
-	// tab.
+	// Order are the delivery services: labelled buttons in the phone
+	// menu. Each opens in a new tab.
 	Order []OrderLink
 	// OrderLabel titles the order group ("Order delivery").
 	OrderLabel string
@@ -93,8 +96,13 @@ func Render(cfg Config) render.HTML {
 		out := make([]render.HTML, 0, len(cfg.Links))
 		for _, l := range cfg.Links {
 			var attrs html.Attrs
-			if l.Section {
+			switch {
+			case l.Section:
 				attrs = html.Attrs{"data-cui-match-prefix": ""}
+			case strings.Contains(l.Href, "#"):
+				// A link to part of a page is not the page the reader is
+				// on, so the runtime must not mark it current.
+				attrs = html.Attrs{"data-cui-activelink-skip": ""}
 			}
 			out = append(out, html.Link(html.LinkConfig{Href: l.Href, Text: l.Label, ExtraAttrs: attrs}))
 		}
@@ -114,7 +122,7 @@ func Render(cfg Config) render.HTML {
 
 	var primary, barCTA, menu render.HTML
 	if len(cfg.Links) > 0 {
-		primary = html.Nav(html.NavConfig{Class: Style.Links(), Label: i18nui.T(ctx, i18nui.KeyNavPrimary)}, links()...)
+		primary = html.Nav(html.NavConfig{Class: Style.Links(), Label: i18nui.NavPrimary.Text(ctx)}, links()...)
 	}
 	if cfg.CTA.Href != "" {
 		barCTA = html.Div(html.DivConfig{Class: Style.BarCta()},
@@ -122,7 +130,7 @@ func Render(cfg Config) render.HTML {
 	}
 	if len(cfg.Links) > 0 || cfg.CTA.Href != "" {
 		panel := []render.HTML{
-			html.Nav(html.NavConfig{Class: Style.PanelLinks(), Label: i18nui.T(ctx, i18nui.KeyNavMobilePrimary)}, links()...),
+			html.Nav(html.NavConfig{Class: Style.PanelLinks(), Label: i18nui.NavMobilePrimary.Text(ctx)}, links()...),
 		}
 		if len(cfg.Order) > 0 {
 			btns := make([]render.HTML, 0, len(cfg.Order))
@@ -136,8 +144,12 @@ func Render(cfg Config) render.HTML {
 				html.Div(html.DivConfig{Class: Style.PanelOrderLinks()}, btns...)))
 		}
 		if cfg.CTA.Href != "" {
+			cta := cfg.PanelCTA
+			if cta.Href == "" {
+				cta = cfg.CTA
+			}
 			panel = append(panel, html.Div(html.DivConfig{Class: Style.PanelCta()},
-				ui.LinkButton(ui.LinkButtonConfig{Label: cfg.CTA.Label, Href: cfg.CTA.Href})))
+				ui.LinkButton(ui.LinkButtonConfig{Label: cta.Label, Href: cta.Href})))
 		}
 		menu = headless.Disclosure(headless.DisclosureProps{
 			Summary: render.Join(
@@ -147,7 +159,7 @@ func Render(cfg Config) render.HTML {
 			Content: render.Join(panel...),
 			Trap:    true,
 			Parts: headless.Parts{Attrs: headless.PartAttrs{
-				headless.PartSummary: {"aria-label": i18nui.T(ctx, i18nui.KeyNavToggle)},
+				headless.PartSummary: {"aria-label": i18nui.NavToggle.Text(ctx)},
 			}},
 		}, headless.Classes{
 			headless.PartRoot:    Style.Menu(),
@@ -156,19 +168,7 @@ func Render(cfg Config) render.HTML {
 		})
 	}
 
-	var barOrder render.HTML
-	if len(cfg.Order) > 0 {
-		btns := make([]render.HTML, 0, len(cfg.Order))
-		for _, o := range cfg.Order {
-			btns = append(btns, ui.LinkButton(ui.LinkButtonConfig{
-				Label: o.Label, Href: o.Href, Icon: o.Icon, IconOnly: true, External: true,
-				Variant: ui.ButtonSecondary, Size: ui.ButtonSizeSmall,
-			}))
-		}
-		barOrder = html.Div(html.DivConfig{Class: Style.Order(), ExtraAttrs: html.Attrs{"role": "group", "aria-label": cfg.OrderLabel}}, btns...)
-	}
-
-	end := html.Div(html.DivConfig{Class: Style.End()}, barOrder, cfg.Actions, barCTA, menu)
+	end := html.Div(html.DivConfig{Class: Style.End()}, cfg.Actions, barCTA, menu)
 	return Style.Scope(html.Header(html.HeaderConfig{Banner: true},
 		html.Div(html.DivConfig{Class: Style.Bar()}, brandLink, primary, end)))
 }

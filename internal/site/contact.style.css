@@ -1,8 +1,27 @@
-/* The contact page: the frame clips the forest band's backdrop to the
-   contact card's rounded corners. */
-.frame {
-  align-self: start;
-  overflow: hidden;
-  border-radius: var(--radii-lg);
-  box-shadow: var(--shadow-lg);
+/* The contact page: the call on the left, hours and address on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: var(--spacing-3xl);
+  min-block-size: 60svh;
+}
+.call,
+.facts {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--spacing-xl);
+}
+.facts { justify-items: stretch; }
+.heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-display);
+  line-height: var(--leading-flat);
+}
+.address {
+  margin: 0;
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
 }

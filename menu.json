@@ -1,9 +1,31 @@
 {
   "allergyNote": {
-    "label": "Allergy note",
-    "text": "Please tell the team about any allergies. Not all ingredients are listed, and the kitchen is not fully gluten-free; cross-contamination from gluten and nuts is possible. No menu item exchanges."
+    "label": "Have an allergy?",
+    "text": "Tell us about allergies before you order. Some ingredients aren’t listed. Any dish may contain traces of gluten or nuts."
   },
   "groups": [
+    {
+      "slug": "house-specials",
+      "title": "House Specials",
+      "navLabel": "House Specials",
+      "items": [
+        {
+          "title": "Vegan Pizza",
+          "price": "9-inch $18.00 / 16-inch $26.00",
+          "description": "Hand-tossed housemade dough with marinara sauce, vegan cheese, bell peppers, vegan pepperoni, mushrooms and onion. Comes with a side salad. Extra toppings $2.00 each."
+        },
+        {
+          "title": "42A. Vegan Lasagna",
+          "price": "$14.99",
+          "description": "Lasagna noodles, tofu, vegan cheese, basil, tomato sauce, capers, eggplant, zucchini, onion and garlic. Choose a side: fries, mashed potatoes, side salad, golden soup, potato kale soup or veggie soup."
+        },
+        {
+          "title": "68. Aulac Crepe (Banh Xeo)",
+          "price": "$17.99",
+          "description": "Tofu, onion, jicama, carrot, mushroom and bean sprouts in a thin rice crepe, served with lettuce and vegan fish sauce for dipping."
+        }
+      ]
+    },
     {
       "slug": "appetizers",
       "title": "Appetizers",
@@ -12,32 +34,32 @@
         {
           "title": "1. Golden Rolls (4)",
           "price": "$6.99",
-          "description": "Rice noodle, carrot, cabbage, tofu, potato, golden roll seasoning, wrapped in the golden roll paper"
+          "description": "Rice noodles, carrot, cabbage, tofu and potato with golden roll seasoning, wrapped in golden roll paper."
         },
         {
           "title": "2. Drumsticks (4)",
           "price": "$8.99",
-          "description": "Crispy soy protein served with sweet and sour sauce."
+          "description": "Crispy soy protein, served with sweet and sour sauce."
         },
         {
           "title": "3. Crispy Wonton (6)",
           "price": "$6.99",
-          "description": "Taro, wonton seasoning, stuffed in the wonton paper, served with sweet & sour sauce"
+          "description": "Wonton wrappers stuffed with taro and wonton seasoning, served with sweet and sour sauce."
         },
         {
           "title": "4. Vegan Nuggets (4)",
           "price": "$7.99",
-          "description": "soy protein nuggets in the crumbled crispy, dipping in vegan ranch."
+          "description": "Soy protein nuggets in a crispy crumb, served with vegan ranch for dipping."
         },
         {
-          "title": "5. Fresh sprouts roll (2)",
+          "title": "5. Fresh Sprout Rolls (2)",
           "price": "$8.99",
-          "description": "Alfalfa sprouts, mung bean sprouts, avocado, mint, romaine lettuce, seitan protein sticks, with the peanut sauce."
+          "description": "Alfalfa sprouts, mung bean sprouts, avocado, mint, romaine lettuce and seitan protein sticks, served with peanut sauce."
         },
         {
           "title": "6. Fresh Spring Rolls (2)",
           "price": "$6.99",
-          "description": "Carrot, jicama, romaine lettuce, basil, tofu, wrapped in rice paper, dipping in peanut sauce.",
+          "description": "Carrot, jicama, romaine lettuce, basil and tofu wrapped in rice paper, served with peanut sauce for dipping.",
           "dietary": [
             "gf"
           ]
@@ -45,7 +67,7 @@
         {
           "title": "6B. Fresh Basil Rolls (2)",
           "price": "$6.99",
-          "description": "Romaine lettuce, basil, rice noodles, vegan shredded pork (sweet potato, golden potato, soy bean curd, vermicelli), wrapped in rice paper, dipping in vegan fish sauce.",
+          "description": "Romaine lettuce, basil, rice noodles and vegan shredded pork (sweet potato, golden potato, soy bean curd, vermicelli) wrapped in rice paper, served with vegan fish sauce for dipping.",
           "dietary": [
             "gf"
           ]
@@ -53,64 +75,64 @@
         {
           "title": "7. Vegan Wings (6)",
           "price": "$9.99",
-          "description": "Soy protein dipped in a flour and bread crumb batter then fried to perfection, served with vegan ranch."
+          "description": "Soy protein in a flour and breadcrumb batter, fried and served with vegan ranch."
         },
         {
           "title": "8. Golden Tofu (4)",
           "price": "$7.99",
-          "description": "Tofu dipped in a perfectly seasoned crumb then deep fried for crispy, served with vegan ranch."
+          "description": "Tofu in a seasoned crumb, deep-fried until crispy and served with vegan ranch."
         },
         {
           "title": "9. Vegan Cheese Sticks (4)",
           "price": "$7.99",
-          "description": "Vegan mozzarella in the battered fried flour, crumbed bread, dipping in SERVED WITH the MARINARA SAUCE."
+          "description": "Vegan mozzarella in flour batter and breadcrumbs, fried and served with marinara sauce."
         },
         {
           "title": "10. BBQ Sticks (2)",
           "price": "$7.99",
-          "description": "Seasoning textured soy protein with sesame seed, lemongrass, served with hot sauce."
+          "description": "Seasoned textured soy protein with sesame seeds and lemongrass, served with hot sauce."
         },
         {
-          "title": "11. Crispy cha-cha (6)",
+          "title": "11. Crispy Cha-Cha (6)",
           "price": "$8.49",
-          "description": "soy protein crescents battered and seasoned with select spices served with sweet and sour sauce. (vegan shrimp)"
+          "description": "Vegan shrimp: soy protein crescents, battered and seasoned with select spices, served with sweet and sour sauce."
         },
         {
           "title": "12. Vegan Sushi",
           "price": "$10.99",
-          "description": "carrot, white rice, avocado, vegan bacon, cucumber, sesame seeds, roll in seaweed sheet."
+          "description": "Carrot, white rice, avocado, vegan bacon, cucumber and sesame seeds, rolled in a seaweed sheet."
         },
         {
-          "title": "13. Wonton soup",
-          "price": "S $6.99 / L $9.99",
-          "description": "wontons, broccoli, carrot, fried shallot oil, cilantro, green onion, cilantro, seasoning, in the wonton soup base."
+          "title": "13. Wonton Soup",
+          "price": "Small $6.99 / Large $9.99",
+          "description": "Wontons, broccoli, carrot, fried shallot oil, cilantro and green onion in seasoned wonton soup base."
         },
         {
-          "title": "14. Golden soup",
-          "price": "S $6.99 / L $9.50",
-          "description": "red lentils, onion, carrot, curry paste, celery, sweet potato, coconut milk, black pepper, mushroom seasoning.",
+          "title": "14. Golden Soup",
+          "price": "Small $6.99 / Large $9.50",
+          "description": "Red lentils, onion, carrot, curry paste, celery, sweet potato, coconut milk, black pepper and mushroom seasoning.",
           "dietary": [
             "gf",
             "sf"
           ]
         },
         {
-          "title": "15. Potato kale soup",
-          "price": "S $6.99 / L $9.50",
-          "description": "Vegan cream cheese, potato, sweet potato, golden potato, carrot, celery, onion, kale, black pepper, mushroom seasoning.",
+          "title": "15. Potato Kale Soup",
+          "price": "Small $6.99 / Large $9.50",
+          "description": "Vegan cream cheese, potato, sweet potato, golden potato, carrot, celery, onion, kale, black pepper and mushroom seasoning.",
           "dietary": [
             "gf"
           ]
         },
         {
-          "title": "16. Saigon sweet & sour soup",
+          "title": "16. Saigon Sweet & Sour Soup",
           "price": "$13.99",
-          "description": "tofu, soy protein, tomato, pineapple, okra, celery, bean sprouts, basil, fried shallot oil, served with white rice or noodles."
+          "description": "Tofu, soy protein, tomato, pineapple, okra, celery, bean sprouts, basil and fried shallot oil, served with white rice or noodles."
         },
         {
           "title": "Garlic Knots",
           "price": "$8.99",
-          "description": "Strips of pizza dough tied in a knot, baked, and then topped with melted butter, garlic and parsley."
+          "description": "Strips of pizza dough tied in a knot, baked, then topped with melted vegan butter, garlic and parsley."
         }
       ]
     },
@@ -122,7 +144,7 @@
         {
           "title": "17. Raw Heavenly Soup",
           "price": "$9.99",
-          "description": "organic zucchini, red bell peppers, onions, with fabulous Pho soup base.",
+          "description": "Organic zucchini, red bell peppers and onions in our pho soup base.",
           "dietary": [
             "gf",
             "sf"
@@ -131,12 +153,12 @@
         {
           "title": "19. Avocado Salad",
           "price": "$14.99",
-          "description": "organic spinach, vegan bites protein, avocado, sweet onion, juicy tomato, cucumber, apple with ranch dressing."
+          "description": "Organic spinach, vegan bites, avocado, sweet onion, tomato, cucumber and apple with vegan ranch dressing."
         },
         {
           "title": "20. Raw Taco",
           "price": "$14.99",
-          "description": "walnut, sun-dried tomato, lettuce, avocado, tomato, sweet onion, parsley and the raw taco seasoning",
+          "description": "Walnut, sun-dried tomato, lettuce, avocado, tomato, sweet onion and parsley with raw taco seasoning.",
           "dietary": [
             "gf",
             "sf"
@@ -145,7 +167,7 @@
         {
           "title": "21. Raw Pasta",
           "price": "$14.99",
-          "description": "organic zucchini noodles, served with a flavorful raw tomato sauce, made with tomato, cashew nuts, garlic, onion, bell pepper, parsley, and sun-dried tomatoes, served cold.",
+          "description": "Organic zucchini noodles in a raw tomato sauce made with tomato, cashew nuts, garlic, onion, bell pepper, parsley and sun-dried tomatoes. Served cold.",
           "dietary": [
             "gf",
             "sf"
@@ -154,7 +176,7 @@
         {
           "title": "22. Lotus Root Salad",
           "price": "$14.99",
-          "description": "Lotus root, carrot, daikon, tofu, basil and sweet and sour dressing.",
+          "description": "Lotus root, carrot, daikon, tofu and basil with sweet and sour dressing.",
           "dietary": [
             "gf"
           ]
@@ -162,7 +184,7 @@
         {
           "title": "23. Mango Salad",
           "price": "$14.99",
-          "description": "Lettuce, tomato, cucumber, onion, mango and grilled vegan bites protein tossed in coconut lime dressing."
+          "description": "Lettuce, tomato, cucumber, onion, mango and grilled vegan bites tossed in coconut lime dressing."
         }
       ]
     },
@@ -174,37 +196,37 @@
         {
           "title": "24. Vietnamese Crab Tapioca Noodle Soup (Bánh Canh Cua)",
           "price": "$14.99",
-          "description": "Rice noodle, tofu, broccoli, carrot, vegan shrimp, vegan crab, onion, cilantro, jalapeno, soup base."
+          "description": "Rice noodles, tofu, broccoli, carrot, vegan shrimp, vegan crab, onion, cilantro and jalapeno in soup base."
         },
         {
           "title": "25. Rainbow Noodle Soup (Bun Rieu)",
           "price": "$14.99",
-          "description": "Rice noodle, tofu, tomato, broccoli, soy protein, onion, cilantro, basil, bean sprouts, jalapeno, shredded cabbage, soup base."
+          "description": "Rice noodles, tofu, tomato, broccoli, soy protein, onion, cilantro, basil, bean sprouts, jalapeno and shredded cabbage in soup base."
         },
         {
           "title": "26. Fabulous Pho",
           "price": "$14.99",
-          "description": "Aulac Traditional Noodle Soup: fresh rice noodle, gluten slices, soy protein, tofu, served with basil, bean sprouts, jalapeno, cilantro, and onion."
+          "description": "Traditional Vietnamese noodle soup: fresh rice noodles, gluten slices, soy protein and tofu, served with basil, bean sprouts, jalapeno, cilantro and onion."
         },
         {
           "title": "27. Royal Noodle Soup (Bun Hue)",
           "price": "$13.99",
-          "description": "Royal noodle soup base, rice noodle, gluten slices, soy protein, tofu, served with basil, bean sprouts, cilantro, jalapeno, and onion."
+          "description": "Rice noodles, gluten slices, soy protein and tofu in royal noodle soup base, served with basil, bean sprouts, cilantro, jalapeno and onion."
         },
         {
           "title": "28. Fresh Noodle Soup",
           "price": "$14.99",
-          "description": "Wonton soup base, wontons, broccoli, carrot, wheat noodle, soy protein, tofu, and served with shredded lettuce, bean sprouts, cilantro, jalapeno, and onion."
+          "description": "Wontons, broccoli, carrot, wheat noodles, soy protein and tofu in wonton soup base, served with shredded lettuce, bean sprouts, cilantro, jalapeno and onion."
         },
         {
-          "title": "29. Queen’s Sweet Sour Hotpot (for 2)",
+          "title": "29. Queen’s Sweet & Sour Hot Pot (for 2)",
           "price": "$28.99",
           "description": "Tofu, tomato, pineapple, okra, celery, bean sprouts, mint, protein, fresh white beech mushroom, served with rice noodle."
         },
         {
           "title": "30. King’s Garden Hot Pot (for 2)",
           "price": "$28.99",
-          "description": "Tofu, soy protein, carrot, broccoli, bok choy, Napa, taro, vegan seafood, fresh white beech mushroom, served with rice noodle."
+          "description": "Tofu, soy protein, carrot, broccoli, bok choy, napa cabbage, taro, vegan seafood, fresh white beech mushroom, served with rice noodle."
         }
       ]
     },
@@ -212,7 +234,6 @@
       "slug": "subs-and-burgers",
       "title": "Subs & Burgers",
       "navLabel": "Subs & Burgers",
-      "note": "Choice of Side: Fries, Mashed potatoes , Salad, or Soup (Golden, Potato kale, or Veggie)",
       "items": [
         {
           "title": "31. Aulac Sub (Banh Mi)",
@@ -222,12 +243,12 @@
         {
           "title": "31B. Delight Soy Sub",
           "price": "$14.99",
-          "description": "grilled delight soy protein, tomato, lettuce, onion, pickles, sandwich sauce, vegan butter, all in toast baguette"
+          "description": "Grilled Delight Soy protein, tomato, lettuce, onion, pickles, sandwich sauce and vegan butter on a toasted baguette."
         },
         {
           "title": "32A. Beyond Meat Sausage",
           "price": "$14.99",
-          "description": "hot or sweet italian sausage, shredded salad, tomato, sweet onion, pickles, bell pepper, vegan butter, vegan cheese, and sandwich sauce."
+          "description": "Hot or sweet Italian sausage, shredded salad, tomato, sweet onion, pickles, bell pepper, vegan butter, vegan cheese and sandwich sauce."
         },
         {
           "title": "32B. Vegan Bacon Sub",
@@ -237,60 +258,60 @@
         {
           "title": "33. Gardein Burger",
           "price": "$15.99",
-          "description": "Grilled buns, vegan patty, sweet onions, romaine lettuce, tomatoes, vegan butter, sandwich sauce, onions, pickles, vegan cheese."
+          "description": "Grilled burger bun, vegan patty, sweet onions, romaine lettuce, tomatoes, pickles, vegan cheese, vegan butter and sandwich sauce."
         },
         {
           "title": "34. American Panini",
           "price": "$14.99",
-          "description": "Grilled sour-dough bread, smoked Tofurky, coleslaw, vegan butter, vegan cheese, pickles, and sandwich sauce."
+          "description": "Grilled sourdough bread, smoked Tofurky, coleslaw, vegan butter, vegan cheese, pickles and sandwich sauce."
         },
         {
           "title": "35. Tampa Bay Panini",
           "price": "$14.99",
-          "description": "Grilled sour-dough bread, gardein brown soy protein grilled in the teriyaki sauce, coleslaw, apple slices, vegan butter, vegan cheese, pickles, and sandwich sauce."
+          "description": "Grilled sourdough bread, Gardein brown soy protein grilled in teriyaki sauce, coleslaw, apple slices, vegan butter, vegan cheese, pickles and sandwich sauce."
         },
         {
           "title": "36. Beyond Meat Burger",
           "price": "$16.99",
-          "description": "grilled burger buns, beyond meat patty, vegan butter, vegan cheese, romaine lettuce, tomatoes, onions, pickles, and sandwich sauce."
+          "description": "Grilled burger bun, Beyond Meat patty, vegan butter, vegan cheese, romaine lettuce, tomatoes, onions, pickles and sandwich sauce."
         },
         {
           "title": "37. Portobello Burger",
           "price": "$15.99",
-          "description": "Grilled burger buns, grilled portobello mushroom , Alfalfa sprouts, mung bean sprouts, avocado, parsley, onion, black pepper, lemon."
+          "description": "Grilled burger bun, grilled portobello mushroom, alfalfa sprouts, mung bean sprouts, avocado, parsley, onion, black pepper and lemon."
         },
         {
           "title": "38. Impossible Burger",
           "price": "$16.99",
-          "description": "grilled burger buns, impossible burger patty, romaine lettuce, vegan butter, onion, vegan cheese, pickles, tomato, sandwich sauce."
+          "description": "Grilled burger bun, Impossible Burger patty, romaine lettuce, vegan butter, onion, vegan cheese, pickles, tomato and sandwich sauce."
         },
         {
           "title": "39. Vegan Fish Burger",
           "price": "$14.99",
-          "description": "Grilled burger buns, vegan fish patty, romaine lettuce, vegan butter, onion, vegan cheese, pickles, tomato, sandwich sauce."
+          "description": "Grilled burger bun, vegan fish patty, romaine lettuce, vegan butter, onion, vegan cheese, pickles, tomato and sandwich sauce."
         },
         {
           "title": "39B. Vegan Fish Panini",
           "price": "$14.99",
-          "description": "Grilled sour-dough bread, vegan fish, coleslaw, apple slices, vegan butter, vegan cheese, pickles, and sandwich sauce"
+          "description": "Grilled sourdough bread, vegan fish, coleslaw, apple slices, vegan butter, vegan cheese, pickles and sandwich sauce."
         }
-      ]
+      ],
+      "note": "Choose a side: fries, mashed potatoes, salad or soup (golden, potato kale or veggie)."
     },
     {
       "slug": "fresh-wraps",
       "title": "Fresh Wraps",
       "navLabel": "Fresh Wraps",
-      "note": "Choice of Side: Fries, Mashed potatoes , Salad, or Soup (Golden, Potato Kale, or Veggie)",
       "items": [
         {
           "title": "40. Gardener’s Wrap",
           "price": "$14.99",
-          "description": "Seitan strips, crispy salad greens, sweet onions, pickles, avocado, and juicy tomatoes, all wrapped in a whole wheat tortilla with special sauce."
+          "description": "Seitan strips, crispy salad greens, sweet onions, pickles, avocado, and juicy tomatoes, all wrapped in a whole-wheat tortilla with special sauce."
         },
         {
           "title": "41. BBQ Wrap",
           "price": "$14.99",
-          "description": "Seitan strips, crispy salad greens, sweet onions, avocado, and juicy tomatoes, all wrapped in a whole wheat tortilla with BBQ sauce."
+          "description": "Seitan strips, crispy salad greens, sweet onions, avocado, and juicy tomatoes, all wrapped in a whole-wheat tortilla with BBQ sauce."
         },
         {
           "title": "42. Portobello Wrap",
@@ -300,14 +321,15 @@
         {
           "title": "43B. Vegan Ocean Wrap",
           "price": "$14.99",
-          "description": "Vegan fish, cauliflower rice, organic apple, spinach, onion with ranch, all wrapped in a whole-wheat tortilla."
+          "description": "Vegan fish, cauliflower rice, organic apple, spinach and onion with vegan ranch, all wrapped in a whole-wheat tortilla."
         }
-      ]
+      ],
+      "note": "Choose a side: fries, mashed potatoes, salad or soup (golden, potato kale or veggie)."
     },
     {
       "slug": "stir-fried-noodles",
-      "title": "Stir Fried Noodles",
-      "navLabel": "Stir Fried Noodles",
+      "title": "Stir-Fried Noodles",
+      "navLabel": "Stir-Fried Noodles",
       "items": [
         {
           "title": "44. Portobello Noodle",
@@ -317,18 +339,18 @@
         {
           "title": "46. Pad Thai",
           "price": "$14.99",
-          "description": "Rice noodle, bean sprouts, carrot, broccoli, tofu, onion, ground peanut, in Pad Thai peanut sauce. (Peanut allergy alert)",
+          "description": "Rice noodles, bean sprouts, carrot, broccoli, tofu, onion and ground peanuts in pad thai peanut sauce. Contains peanuts.",
           "dietary": [
             "gf"
           ]
         },
         {
-          "title": "47. BBQ Vermicelli - (Not Stir-Fried)",
+          "title": "47. BBQ Vermicelli (not stir-fried)",
           "price": "$15.49",
           "description": "Rice noodle, grilled BBQ stick, golden roll, shredded lettuce, bean sprouts, cucumber, basil, jicama, carrot, roasted peanut, served with homemade sweet and sour sauce."
         },
         {
-          "title": "47A. Basil Vermicelli - (Not Stir-Fried)",
+          "title": "47A. Basil Vermicelli (not stir-fried)",
           "price": "$14.99",
           "description": "Rice noodle, shredded lettuce, bean sprouts, cucumber, basil, roasted peanut, served with homemade sweet and sour sauce."
         },
@@ -343,9 +365,9 @@
           "description": "Macaroni pasta, vegan cheese, soy milk, broccoli."
         },
         {
-          "title": "48. Pan Fried Rice-Noodle (Pho Ap Chao)",
+          "title": "48. Pan-Fried Rice Noodles (Pho Ap Chao)",
           "price": "$17.99",
-          "description": "Fried fresh flat rice noodle, soy protein, tofu, broccoli, carrot, cabbage, napa, zucchini, cauliflower, mushroom, stir fried on top of the pan-fried noodle, in ginger sauce."
+          "description": "Pan-fried fresh flat rice noodles topped with stir-fried soy protein, tofu, broccoli, carrot, cabbage, napa cabbage, zucchini, cauliflower and mushroom in ginger sauce."
         },
         {
           "title": "48A. Lotus Noodle",
@@ -366,15 +388,15 @@
         {
           "title": "50. Japanese Soba Noodle",
           "price": "$14.99",
-          "description": "Buckwheat soba noodle, broccoli, carrot, tofu, onion, sesame oil, sesame seeds, stir fried with amino soy sauce, avocado on the side."
+          "description": "Buckwheat soba noodles stir-fried with broccoli, carrot, tofu, onion, sesame oil, sesame seeds and amino soy sauce, with avocado on the side."
         },
         {
           "title": "51. Crispy Noodle",
           "price": "$16.99",
-          "description": "Crispy noodle base topped with tofu, soy protein, broccoli, cabbage, carrot, mushroom, onion, zucchini, cauliflower, in ginger sauce."
+          "description": "Crispy noodles topped with tofu, soy protein, broccoli, cabbage, carrot, mushroom, onion, zucchini and cauliflower in ginger sauce."
         },
         {
-          "title": "52. Chow-Mein Noodle",
+          "title": "52. Chow Mein Noodle",
           "price": "$14.99",
           "description": "Wheat noodles, tofu, sliced protein, broccoli, carrot, onion, cabbage, in teriyaki sauce."
         }
@@ -382,32 +404,33 @@
     },
     {
       "slug": "lunch-special",
-      "title": "Lunch Special",
-      "navLabel": "Lunch Special",
-      "note": "Available from 11:00am - 4:00pm",
+      "title": "Lunch Specials",
+      "navLabel": "Lunch Specials",
       "items": [
         {
-          "title": "Rice combo 1:",
-          "description": "White Fried Rice, Basil Roll, Golden Roll, Grilled BBQ stick, Broccoli and Veggie Soup",
-          "copyPreserved": true
+          "title": "Rice Combo 1",
+          "description": "White fried rice, basil roll, golden roll, grilled BBQ stick, broccoli and veggie soup.",
+          "copyPreserved": true,
+          "price": "Call for price"
         },
         {
-          "title": "Rice combo 2:",
-          "description": "White Fried Rice, Basil Roll, Golden Roll, Grilled BBQ stick, Spinach and Veggie Soup",
-          "copyPreserved": true
+          "title": "Rice Combo 2",
+          "description": "White fried rice, basil roll, golden roll, grilled BBQ stick, spinach and veggie soup.",
+          "copyPreserved": true,
+          "price": "Call for price"
         }
-      ]
+      ],
+      "note": "Served 11am–4pm."
     },
     {
       "slug": "rice-dishes",
       "title": "Rice Dishes",
       "navLabel": "Rice Dishes",
-      "note": "Comes With a Side of White Rice or Brown Rice ($2.00)",
       "items": [
         {
           "title": "53. Heavenly White Fried Rice",
           "price": "$14.99",
-          "description": "Tofu, organic mix veggies, broccoli, curry seasoning and soy sauce.",
+          "description": "Tofu, organic mixed veggies, broccoli, curry seasoning and soy sauce.",
           "dietary": [
             "gf"
           ]
@@ -415,7 +438,7 @@
         {
           "title": "53. Heavenly Brown Fried Rice",
           "price": "$15.99",
-          "description": "Tofu, organic mix veggies, broccoli, curry seasoning and soy sauce.",
+          "description": "Tofu, organic mixed veggies, broccoli, curry seasoning and soy sauce.",
           "dietary": [
             "gf"
           ]
@@ -423,7 +446,7 @@
         {
           "title": "54. Eggplant Tofu",
           "price": "$14.99",
-          "description": "Japanese eggplant, soft tofu, broccoli, mushroom, onion, basil, in stir fry sauce, served with rice.",
+          "description": "Japanese eggplant, soft tofu, broccoli, mushroom, onion and basil in stir-fry sauce, served with rice.",
           "dietary": [
             "gf"
           ]
@@ -431,7 +454,7 @@
         {
           "title": "55. Orange Protein",
           "price": "$16.99",
-          "description": "(Vegan bites or vegan fish) bell peppers, pineapple, onion, zucchini, and mushroom in homemade sweet & sour sauce, served with rice."
+          "description": "Your choice of vegan bites or vegan fish with bell peppers, pineapple, onion, zucchini and mushroom in homemade sweet and sour sauce, served with rice."
         },
         {
           "title": "56. Bok Choy Elevation",
@@ -451,12 +474,12 @@
         {
           "title": "59. Kung Pao Protein",
           "price": "$17.99",
-          "description": "Kung pao soy protein, bell peppers, onion, cabbage, cauliflower, peanuts, zucchini, stir fried in kung pao sauce, served with rice."
+          "description": "Kung pao soy protein, bell peppers, onion, cabbage, cauliflower, peanuts, zucchini, stir-fried in kung pao sauce, served with rice."
         },
         {
           "title": "61. Lemongrass Tofu",
           "price": "$14.99",
-          "description": "Fried tofu topped with sautéed lemongrass and special spice, served with fresh tomato, cucumber and romaine lettuce, served with rice.",
+          "description": "Fried tofu topped with sautéed lemongrass and special spices, served with fresh tomato, cucumber, romaine lettuce and rice.",
           "dietary": [
             "gf"
           ]
@@ -464,10 +487,10 @@
         {
           "title": "62. Spicy Cha-Cha",
           "price": "$16.99",
-          "description": "Soy protein crescents (vegan shrimp) battered and seasoned with select spices, served with bell pepper, onion, celery and lettuce, served with rice."
+          "description": "Vegan shrimp: soy protein crescents, battered and seasoned with select spices, with bell pepper, onion, celery and lettuce, served with rice."
         },
         {
-          "title": "63. Mix Vegetable Delight",
+          "title": "63. Mixed Vegetable Delight",
           "price": "$15.99",
           "description": "Tofu, broccoli, carrot, cabbage, napa cabbage, fresh mushroom, onion, cauliflower, zucchini, in ginger sauce, served with rice.",
           "dietary": [
@@ -483,7 +506,7 @@
           ]
         },
         {
-          "title": "65. Sweet Sour Divine",
+          "title": "65. Sweet & Sour Divine",
           "price": "$15.99",
           "description": "Crispy tofu, bell peppers, pineapple, onion, zucchini, and mushroom, in homemade sweet and sour sauce, served with rice."
         },
@@ -495,12 +518,12 @@
         {
           "title": "67. Golden Beauty",
           "price": "$15.99",
-          "description": "Stir fried tofu or soy protein, ground lemongrass, bell peppers, celery, served with rice."
+          "description": "Stir-fried tofu or soy protein with ground lemongrass, bell peppers and celery, served with rice."
         },
         {
           "title": "69. Guru Curry",
           "price": "$14.99",
-          "description": "An exotic blend of curry, soy protein, tofu, potato, onion, carrot, taro, and spices in rich coconut curry sauce, served with rice."
+          "description": "Soy protein, tofu, potato, onion, carrot, taro and spices in a rich coconut curry sauce, served with rice."
         },
         {
           "title": "70. Brussels Sprouts Curry",
@@ -510,35 +533,37 @@
         {
           "title": "71. Crispy Cauliflower",
           "price": "$16.99",
-          "description": "Cauliflower, crumbled bread, bell peppers, celery, onion, salad, tomato, cucumber, served with rice."
+          "description": "Breaded cauliflower, bell peppers, celery and onion with salad, tomato and cucumber, served with rice."
         },
         {
-          "title": "72. Under the Seaweed (CÁ KHO TỘ)",
+          "title": "72. Under the Seaweed (Cá Kho Tộ)",
           "price": "$14.99",
           "description": "Vegan fish, soy sauce, tofu, mushroom, tomato, romaine lettuce, cucumber, served with rice."
         },
         {
           "title": "74. Sesame Tofu",
           "price": "$15.99",
-          "description": "Choice of tofu (GF), vegan bites, or vegan fish flavor protein. Grilled tofu stir fried in teriyaki sauce, lettuce, tomato, cucumber and topped with sesame, served with rice.",
+          "description": "Choose tofu, vegan bites or vegan fish-flavored protein. For gluten-free, choose tofu. Grilled and stir-fried in teriyaki sauce, topped with sesame, and served with lettuce, tomato, cucumber and rice.",
           "dietary": [
             "gf"
-          ]
+          ],
+          "dietaryNote": "with tofu"
         },
         {
           "title": "75B. Vegan Soy Ribs",
           "price": "$16.99",
-          "description": "Grilled soy ribs, vegan shredded veggies, vegan \"egg\" tofu, served with salad, rice and veggie soup."
+          "description": "Grilled soy ribs, vegan shredded veggies and vegan “egg” tofu, served with salad, rice and veggie soup."
         },
         {
-          "title": "76. Fresh Chickpeas Curry",
+          "title": "76. Fresh Chickpea Curry",
           "price": "$15.99",
           "description": "Fresh chickpeas, tofu, zucchini, onion, bell peppers, curry sauce, served with rice.",
           "dietary": [
             "gf"
           ]
         }
-      ]
+      ],
+      "note": "Comes with a side of white rice or brown rice ($2.00)."
     },
     {
       "slug": "dim-sum",
@@ -624,8 +649,8 @@
     },
     {
       "slug": "beverages-fresh-juices-fruit-teas",
-      "title": "Beverages: Fresh Juices / Fruit Teas",
-      "navLabel": "Juices & teas",
+      "title": "Juices & Fruit Teas",
+      "navLabel": "Juices & Fruit Teas",
       "items": [
         {
           "title": "Sunlight Juice",
@@ -676,7 +701,7 @@
         {
           "title": "Lotus Fruit Tea",
           "price": "$7.50",
-          "description": "(Green tea or jasmine tea) kiwi, pineapple, orange, apple, lychee, sugar."
+          "description": "Green tea or jasmine tea with kiwi, pineapple, orange, apple, lychee and sugar."
         },
         {
           "title": "Lychee Rose Tea",
@@ -687,25 +712,24 @@
           "price": "$6.99"
         },
         {
-          "title": "Milk Passion Fruit (*New)",
+          "title": "Milk Passion Fruit (new)",
           "price": "$6.99"
         },
         {
-          "title": "Salt Lemonade Tea (*New)",
+          "title": "Salt Lemonade Tea (new)",
           "price": "$6.99"
         },
         {
-          "title": "Blue Sky (*New)",
+          "title": "Blue Sky (new)",
           "price": "$6.50",
-          "description": "Add topping options ($0.75): grass jelly, pop rock boba (lychee or peach), mix fruits jelly, black boba (tapioca)."
+          "description": "Add a topping for $0.75: grass jelly, popping boba (lychee or peach), mixed fruit jelly or black tapioca boba."
         }
       ]
     },
     {
       "slug": "beverages-fresh-smoothies",
-      "title": "Beverages: Fresh Smoothies",
-      "navLabel": "Fresh Smoothies",
-      "note": "Fresh smoothies:",
+      "title": "Smoothies",
+      "navLabel": "Smoothies",
       "items": [
         {
           "title": "Fresh Aloe Vera Pineapple",
@@ -730,17 +754,17 @@
         {
           "title": "Strawberry Banana",
           "price": "$6.99",
-          "description": "Organic strawberry, banana, cashew nut, soymilk, organic sugar."
+          "description": "Organic strawberry, banana, cashew nut, soy milk, organic sugar."
         },
         {
           "title": "Blueberry Smoothie",
           "price": "$6.99",
-          "description": "Organic blueberry, banana, cashew nut, soymilk, organic sugar."
+          "description": "Organic blueberry, banana, cashew nut, soy milk, organic sugar."
         },
         {
           "title": "Blackberry Smoothie",
           "price": "$6.99",
-          "description": "Organic blackberry, banana, cashew nut, soymilk, organic sugar."
+          "description": "Organic blackberry, banana, cashew nut, soy milk, organic sugar."
         },
         {
           "title": "Raspberry Smoothie",
@@ -748,9 +772,9 @@
           "description": "Organic raspberry, banana, cashew nut, soy milk, organic sugar."
         },
         {
-          "title": "Mix Berries Smoothie",
+          "title": "Mixed Berry Smoothie",
           "price": "$6.99",
-          "description": "Organic mix berries, banana, cashew nut, soy milk, organic sugar."
+          "description": "Organic mixed berries, banana, cashew nut, soy milk, organic sugar."
         },
         {
           "title": "Mango Smoothie",
@@ -760,7 +784,7 @@
         {
           "title": "Mangonada",
           "price": "$7.50",
-          "description": "Fresh mango, lime, chamoy, tajin, sugar."
+          "description": "Fresh mango, lime, chamoy, Tajín and sugar."
         },
         {
           "title": "Taro Boba",
@@ -771,11 +795,11 @@
     },
     {
       "slug": "additional-beverages",
-      "title": "Additional Beverages",
-      "navLabel": "More drinks",
+      "title": "More Drinks",
+      "navLabel": "More Drinks",
       "items": [
         {
-          "title": "Thai Iced Tea - (Thai Tea and Coconut Milk)",
+          "title": "Thai Iced Tea (with coconut milk)",
           "price": "$5.99"
         },
         {
@@ -812,7 +836,7 @@
         },
         {
           "title": "Natural Soda",
-          "price": "$ 2.99",
+          "price": "$2.99",
           "description": "Cola, root beer, ginger ale."
         },
         {
@@ -820,11 +844,11 @@
           "price": "$4.99"
         },
         {
-          "title": "Yerba Mate:",
+          "title": "Yerba Mate",
           "price": "$4.49"
         },
         {
-          "title": "Hot Teas:",
+          "title": "Hot Teas",
           "price": "$2.99",
           "description": "Green tea, jasmine, oolong tea."
         }
@@ -849,7 +873,7 @@
           "description": "Soy cream cheese, cane sugar, tofu, vanilla extract, wheat flour, sunflower oil, lemon juice."
         },
         {
-          "title": "Raw Strawberry Cheesecakes",
+          "title": "Raw Strawberry Cheesecake",
           "price": "$6.50",
           "description": "Almonds, walnuts, raisins, cashew, lemon, agave, coconut, vanilla, strawberry.",
           "dietary": [
@@ -857,7 +881,7 @@
           ]
         },
         {
-          "title": "Raw Chocolate Cheesecakes",
+          "title": "Raw Chocolate Cheesecake",
           "price": "$6.50",
           "description": "Almonds, walnuts, raisins, cashew, lemon, agave, coconut, vanilla, cacao powder.",
           "dietary": [
@@ -872,12 +896,12 @@
         {
           "title": "Chocolate Cake",
           "price": "$5.50",
-          "description": "Canola oil, soymilk, sugar, egg replacement, vanilla, salt, cream cheese, flour, cacao powder."
+          "description": "Canola oil, soy milk, sugar, egg replacement, vanilla, salt, vegan cream cheese, flour, cacao powder."
         },
         {
           "title": "Vanilla Cake",
           "price": "$4.99",
-          "description": "Vanilla, soymilk, sugar, egg replacement, gluten."
+          "description": "Vanilla, soy milk, sugar, egg replacement, gluten."
         },
         {
           "title": "Cookies",
@@ -885,27 +909,27 @@
           "kinds": [
             {
               "name": "Chocolate chip",
-              "ingredients": "Flour, vanilla, butter, sugar, chocolate chips"
+              "ingredients": "Flour, vanilla, vegan butter, sugar, chocolate chips"
             },
             {
               "name": "Oatmeal",
-              "ingredients": "Cranberry, oatmeal, butter, flour, sugar"
+              "ingredients": "Cranberry, oatmeal, vegan butter, flour, sugar"
             }
           ]
         },
         {
           "title": "Graham Cracker",
           "price": "$5.49",
-          "description": "Chocolate, vegan whipped cream (coconut milk, powdered sugar, shortening), graham cracker crumbs."
+          "description": "Chocolate, vegan whipped cream (coconut milk, powdered sugar, shortening) and graham cracker crumbs."
         },
         {
           "title": "Caramel Flan",
-          "price": "$ 4.99",
+          "price": "$4.99",
           "description": "Flour, soy milk, coffee, almond milk, sugar."
         },
         {
           "title": "Banana Cake",
-          "price": "$ 4.50",
+          "price": "$4.50",
           "description": "Banana, coconut milk, tapioca starch, sugar, shredded coconut."
         }
       ]

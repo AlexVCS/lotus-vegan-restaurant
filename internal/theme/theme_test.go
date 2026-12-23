@@ -36,7 +36,7 @@ func TestLotusValidates(t *testing.T) {
 // reading text.
 func TestTextContrast(t *testing.T) {
 	for name, th := range map[string]style.Theme{
-		"page": Lotus(), "lime band": LimeBand, "gold band": GoldBand, "forest band": ForestBand,
+		"page": Lotus(), "lime band": LimeBand, "gold band": GoldBand, "forest band": ForestBand, "lotus band": LotusBand, "chili band": ChiliBand,
 	} {
 		light := map[string]string{
 			"background":  th.Colors.Background.Value,
@@ -66,74 +66,19 @@ func TestTextContrast(t *testing.T) {
 	}
 }
 
-// TestDietaryBadgesReadOnTheMenuBand checks the dietary badges, which
-// are soft-tone status badges (their colour as text on a 15% tint of
-// itself) and only ever sit on the forest menu band.
-func TestDietaryBadgesReadOnTheMenuBand(t *testing.T) {
-	th := ForestBand
-	for scheme, bg := range map[string]string{"light": th.Colors.Background.Value, "dark": th.DarkColors["background"]} {
-		for name, ink := range map[string]string{
-			"gf": pick(scheme, "brand-lime", th.DarkColors),
-			"sf": pick(scheme, "dietary-sf", th.DarkColors),
-		} {
-			chip := mix(t, ink, bg, 0.15)
-			if r := contrast(t, ink, chip); r < 4.5 {
-				t.Errorf("%s %s badge: %s on its tint %s is %.2f:1", scheme, name, ink, chip, r)
+// TestBrandFillsCarryInk checks the dark ink on every brand fill (the
+// dietary marks and the buffet sticker), in both schemes.
+func TestBrandFillsCarryInk(t *testing.T) {
+	dark := Lotus().DarkColors
+	for name, light := range map[string]string{
+		"brand-lime": Tokens.Colors.BrandLime.Value, "dietary-sf": Tokens.Colors.DietarySf.Value, "brand-pink": Tokens.Colors.BrandPink.Value,
+	} {
+		for _, pair := range [][2]string{{Tokens.Colors.BrandInk.Value, light}, {dark["brand-ink"], dark[name]}} {
+			if r := contrast(t, pair[0], pair[1]); r < 4.5 {
+				t.Errorf("%s: ink %s on %s is %.2f:1, want >= 4.5", name, pair[0], pair[1], r)
 			}
 		}
 	}
-}
-
-// TestPizzaTilesRead checks the pizza band's size tiles (home.style.css
-// .pizza-size): in light mode a 38% primary-fg (cream) wash over the
-// gold, carrying the band's text. In dark mode they sit on the band's
-// surface, which TestTextContrast already covers.
-func TestPizzaTilesRead(t *testing.T) {
-	th := GoldBand
-	tile := mix(t, th.Colors.PrimaryFg.Value, th.Colors.Background.Value, 0.38)
-	if r := contrast(t, th.Colors.Text.Value, tile); r < 4.5 {
-		t.Errorf("gold band light: text on the pizza tile %s is %.2f:1, want >= 4.5", tile, r)
-	}
-}
-
-// pick reads a brand token for a scheme: the dark map in dark mode,
-// the generated light value otherwise.
-func pick(scheme, key string, dark map[string]string) string {
-	if scheme == "dark" {
-		return dark[key]
-	}
-	switch key {
-	case "brand-lime":
-		return Tokens.Colors.BrandLime.Value
-	case "dietary-sf":
-		return Tokens.Colors.DietarySf.Value
-	}
-	return ""
-}
-
-func mix(t *testing.T, fg, bg string, alpha float64) string {
-	t.Helper()
-	f, b := rgb(t, fg), rgb(t, bg)
-	out := "#"
-	for i := range 3 {
-		v := alpha*f[i] + (1-alpha)*b[i]
-		out += strconv.FormatInt(int64(math.Round(v))+0x100, 16)[1:]
-	}
-	return out
-}
-
-func rgb(t *testing.T, hex string) [3]float64 {
-	t.Helper()
-	h := strings.TrimPrefix(hex, "#")
-	var c [3]float64
-	for i := range 3 {
-		v, err := strconv.ParseUint(h[i*2:i*2+2], 16, 8)
-		if err != nil {
-			t.Fatalf("bad colour %q: %v", hex, err)
-		}
-		c[i] = float64(v)
-	}
-	return c
 }
 
 func contrast(t *testing.T, a, b string) float64 {

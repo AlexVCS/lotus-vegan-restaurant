@@ -10,6 +10,7 @@ import (
 	"github.com/DonaldMurillo/gofastr/framework"
 	"github.com/DonaldMurillo/gofastr/framework/uihost"
 
+	"github.com/AlexVCS/lotus-vegan/internal/menuview"
 	"github.com/AlexVCS/lotus-vegan/internal/site"
 )
 
@@ -52,6 +53,8 @@ func buildApp() *framework.App {
 	app.Router().Get("/favicon.ico", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFileFS(w, r, public, "favicon.ico")
 	}))
+	app.Router().Get(menuview.ResultsPath, http.HandlerFunc(menuview.ServeResults))
+	app.Router().Get(menuview.PreviewPath, http.HandlerFunc(menuview.ServePreview))
 	app.Use(host.RouteMatchMiddleware())
 	app.Mount(host)
 	return app

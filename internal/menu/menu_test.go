@@ -54,7 +54,7 @@ func TestDataMatchesJSON(t *testing.T) {
 	priced := 0
 	for _, g := range Data.Groups {
 		for _, it := range g.Items {
-			if it.Price == "" {
+			if it.Price == "" || it.Price == "Call for price" {
 				continue
 			}
 			priced++
@@ -135,8 +135,8 @@ func TestCookiesListKinds(t *testing.T) {
 				t.Errorf("Cookies: description %q should be replaced by kinds", it.Description)
 			}
 			want := []Kind{
-				{Name: "Chocolate chip", Ingredients: "Flour, vanilla, butter, sugar, chocolate chips"},
-				{Name: "Oatmeal", Ingredients: "Cranberry, oatmeal, butter, flour, sugar"},
+				{Name: "Chocolate chip", Ingredients: "Flour, vanilla, vegan butter, sugar, chocolate chips"},
+				{Name: "Oatmeal", Ingredients: "Cranberry, oatmeal, vegan butter, flour, sugar"},
 			}
 			if !reflect.DeepEqual(it.Kinds, want) {
 				t.Errorf("Cookies kinds = %+v, want %+v", it.Kinds, want)

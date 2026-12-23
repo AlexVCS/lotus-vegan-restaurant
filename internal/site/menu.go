@@ -1,28 +1,30 @@
 package site
 
 import (
+	"context"
+
+	"github.com/DonaldMurillo/gofastr/core-ui/component"
+	"github.com/DonaldMurillo/gofastr/core-ui/html"
 	"github.com/DonaldMurillo/gofastr/core/render"
 	ui "github.com/DonaldMurillo/gofastr/framework/ui"
 
-	"github.com/AlexVCS/lotus-vegan/internal/menu"
 	"github.com/AlexVCS/lotus-vegan/internal/menuview"
 )
 
-// MenuScreen is the standalone menu: the whole page is the forest band.
-type MenuScreen struct{}
+// MenuScreen is the menu page: search and dietary filters on the forest
+// band, then the whole menu on paper. The query string holds the search,
+// so a filtered menu can be linked and shared.
+type MenuScreen struct{ component.ContextOnly }
 
-func (s *MenuScreen) Render() render.HTML {
-	return ui.Themed(forestBand,
-		ui.Container(ui.ContainerConfig{Width: ui.ContainerPage, Pad: ui.ContainerPadPage},
-			ui.Stack(ui.StackConfig{Gap: ui.GapXL},
-				ui.Hero(ui.HeroConfig{
-					Eyebrow:  "Lotus Vegan · Full menu",
-					Title:    "Find your favorite.",
-					Subtitle: "Our menu is made entirely without animal products. Dietary options are marked throughout. Prices shown are from the restaurant’s current menu.",
-					Footer:   menuview.Legend(),
-				}),
-				menuview.Render(menuview.Config{Menu: menu.Data, ItemHeadingLevel: 2}),
-			),
-		),
+func (s *MenuScreen) RenderCtx(ctx context.Context) render.HTML {
+	q := menuview.ParseQuery(render.RequestQuery(ctx))
+	return ui.Stack(ui.StackConfig{Gap: ui.GapNone},
+		ui.Themed(forestBand, ui.Container(ui.ContainerConfig{Width: ui.ContainerPage},
+			html.Div(html.DivConfig{Class: MenuStyle.Head()},
+				html.Heading(html.HeadingConfig{Level: 1, Class: MenuStyle.Title()}, text("The menu")),
+				para(MenuStyle.Lede(), "Everything is vegan. Search by dish or ingredient. Sunday is buffet only."),
+				menuview.Search(ctx, q, true),
+			))),
+		html.Div(html.DivConfig{Class: MenuStyle.Paper()}, ui.Container(ui.ContainerConfig{Width: ui.ContainerPage}, menuview.Results(ctx, q))),
 	)
 }

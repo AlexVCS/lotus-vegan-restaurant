@@ -27,8 +27,10 @@
 }
 .brand {
   color: var(--color-text);
-  font-size: var(--text-xl);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-display);
+  line-height: var(--leading-flat);
   text-decoration: none;
 }
 .tagline {

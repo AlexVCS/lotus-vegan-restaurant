@@ -1,37 +1,36 @@
 package site
 
 import (
+	"context"
+	"time"
+
+	"github.com/DonaldMurillo/gofastr/core-ui/component"
 	"github.com/DonaldMurillo/gofastr/core-ui/html"
 	"github.com/DonaldMurillo/gofastr/core/render"
 	ui "github.com/DonaldMurillo/gofastr/framework/ui"
 )
 
-// ContactScreen is the contact page: the note on the left, a forest card
-// on the right with the ways to reach the restaurant. There is no online
-// form: nothing would receive the message, so the card sends visitors to
-// the phones instead.
-type ContactScreen struct{}
+// ContactScreen is the contact page: the phones, the address and the
+// hours. There is no online form: nothing would receive the message.
+type ContactScreen struct{ component.ContextOnly }
 
-func (s *ContactScreen) Render() render.HTML {
-	intro := ui.Stack(ui.StackConfig{Gap: ui.GapLG},
-		ui.Hero(ui.HeroConfig{
-			Eyebrow:  "Contact us",
-			Title:    "Talk to the Lotus team.",
-			Subtitle: "Questions about the menu, dietary needs, or your next visit? Give us a call and we’ll be happy to help.",
-		}),
-	)
-
-	// The card is drawn in the forest band's palette; the frame clips the
-	// band's square backdrop to the card's corners.
-	card := html.Div(html.DivConfig{Class: ContactStyle.Frame()},
-		ui.Themed(forestBand, ui.Card(ui.CardConfig{Heading: "Say hello", HeadingLevel: 2, ID: "contact"},
-			ui.Stack(ui.StackConfig{Gap: ui.GapLG},
-				html.Paragraph(html.TextConfig{}, render.Text(
-					"We can’t take messages online just yet. Call either number and the Lotus team will help with menu questions, allergies, or pickup orders.")),
+func (s *ContactScreen) RenderCtx(ctx context.Context) render.HTML {
+	return ui.Themed(limeBand, page(
+		html.Div(html.DivConfig{Class: ContactStyle.Layout()},
+			html.Div(html.DivConfig{Class: ContactStyle.Call()},
+				statusPill(time.Now()),
+				ui.Hero(ui.HeroConfig{
+					Title:    "Give us a call",
+					Subtitle: "Call either number for pickup or questions about allergies.",
+				}),
 				callLinks(),
-				ui.Muted(ui.Link(ui.LinkConfig{Href: "/#visit", Text: "See our hours and address"})),
-			))))
-
-	return ui.Container(ui.ContainerConfig{Width: ui.ContainerPage, Pad: ui.ContainerPadPage},
-		ui.Grid(ui.GridConfig{Min: "20rem", Gap: ui.Gap2XL}, intro, card))
+			),
+			html.Div(html.DivConfig{Class: ContactStyle.Facts()},
+				html.Heading(html.HeadingConfig{Level: 2, Class: ContactStyle.Heading()}, text("Hours")),
+				hoursTable(),
+				html.Heading(html.HeadingConfig{Level: 2, Class: ContactStyle.Heading()}, text("Address")),
+				html.Paragraph(html.TextConfig{Class: ContactStyle.Address()}, text("6575 Park Blvd N"), html.BR(), text("Pinellas Park, FL 33781")),
+				ui.Cluster(ui.ClusterConfig{Gap: ui.GapMD}, directions(ui.ButtonSecondary)),
+			),
+		)))
 }

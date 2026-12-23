@@ -1,0 +1,25 @@
+/* The menu page: a short head, so the first dishes show on a phone's
+   first screen, then the menu on paper. */
+.head {
+  display: grid;
+  gap: var(--spacing-lg);
+  padding-block: var(--spacing-2xl);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 1.6rem + 4vw, 5rem);
+  font-weight: 900;
+  line-height: 0.92;
+}
+.lede {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+.paper { padding-block: var(--spacing-2xl) var(--spacing-3xl); }
+
+@media (--below-md) {
+  .head { padding-block: var(--spacing-xl); }
+  .paper { padding-block-start: var(--spacing-md); }
+}

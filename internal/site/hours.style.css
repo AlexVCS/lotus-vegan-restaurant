@@ -1,0 +1,22 @@
+/* The opening hours, shared by the home and contact pages: one ruled row
+   per line, the note under the days it belongs to. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--spacing-lg);
+  padding-block: var(--spacing-md);
+  border-block-start: var(--stroke-thick) solid var(--color-text);
+  font-size: var(--text-xl);
+}
+.days,
+.time {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+.time { font-variant-numeric: tabular-nums; }
+.note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+}

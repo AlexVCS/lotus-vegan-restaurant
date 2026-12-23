@@ -19,8 +19,12 @@ import (
 )
 
 // FontStack is the body and heading family: the self-hosted DM Sans
-// (public/assets/dm-sans-*.ttf) over the platform sans-serif.
+// (public/assets/dm-sans-*.woff2) over the platform sans-serif.
 const FontStack = `"DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif`
+
+// DisplayStack is the heading family: Phudu (public/assets/phudu-*.woff2),
+// a typeface by Duong Tran drawn from Vietnamese hand-painted shop signs.
+const DisplayStack = `Phudu, "DM Sans", ui-sans-serif, system-ui, sans-serif`
 
 // Light is the Lotus light palette.
 var Light = uitheme.Overrides{
@@ -77,8 +81,8 @@ func Lotus() style.Theme {
 // colours. Every band carries a dark palette, so it follows the
 // visitor's scheme like the page does.
 var (
-	// LimeBand is the quick-facts and visit band: lime in light mode,
-	// a quiet deep green in dark mode.
+	// LimeBand is the hero and visit band: lime in light mode, a quiet
+	// deep green in dark mode.
 	LimeBand = band(uitheme.Overrides{
 		Background: "#cae75d", Surface: "#d6ee7c", SurfaceSoft: "#bcd94f",
 		Border: "#a3bd45", BorderStrong: "#7d9433",
@@ -106,6 +110,38 @@ var (
 		Text: "#fff7e4", TextMuted: "#f2e3bf", TextSubtle: "#e6d3a5",
 		Primary: "#f4d67f", PrimaryFg: "#2b1f08",
 		Accent: "#f4d67f", Danger: "#ffb39b", DangerFg: "#2b1f08",
+	})
+
+	// LotusBand is the Sunday buffet band: the pink of the lotus flower
+	// on the restaurant's buffet flyer.
+	LotusBand = band(uitheme.Overrides{
+		Background: "#f5b5cd", Surface: "#fad3e0", SurfaceSoft: "#eea0bd",
+		Border: "#d987a6", BorderStrong: "#a85676",
+		Text: "#173c2d", TextMuted: "#2f3f35", TextSubtle: "#35463b",
+		Primary: "#173c2d", PrimaryFg: "#fff5f8",
+		Accent: "#7d1f42", Danger: "#7d1f42",
+	}, uitheme.Overrides{
+		Background: "#47162b", Surface: "#561d36", SurfaceSoft: "#652542",
+		Border: "#7a3653", BorderStrong: "#a65f7e",
+		Text: "#fff0f5", TextMuted: "#f0cbd9", TextSubtle: "#e2b4c5",
+		Primary: "#f5b5cd", PrimaryFg: "#33101f",
+		Accent: "#f9c3d7", Danger: "#ffb39b", DangerFg: "#33101f",
+	})
+
+	// ChiliBand is the photo band: a deep red table under the plates,
+	// with the lotus pink for its lettering.
+	ChiliBand = band(uitheme.Overrides{
+		Background: "#7c1f14", Surface: "#8a281c", SurfaceSoft: "#6a180f",
+		Border: "#a04a3c", BorderStrong: "#c67d6e",
+		Text: "#f5b5cd", TextMuted: "#f8d3dc", TextSubtle: "#f3c6d2",
+		Primary: "#f5b5cd", PrimaryFg: "#3d0d07",
+		Accent: "#f5b5cd", Danger: "#ffd0c0", DangerFg: "#3d0d07",
+	}, uitheme.Overrides{
+		Background: "#3f100a", Surface: "#4c1710", SurfaceSoft: "#5a1e15",
+		Border: "#73352a", BorderStrong: "#a3665a",
+		Text: "#f5b5cd", TextMuted: "#f0cbd4", TextSubtle: "#e4b6c2",
+		Primary: "#f5b5cd", PrimaryFg: "#3d0d07",
+		Accent: "#f5b5cd", Danger: "#ffb39b", DangerFg: "#3d0d07",
 	})
 
 	// ForestBand is the menu band and the footer: forest green with
@@ -159,10 +195,21 @@ func build(light, dark uitheme.Overrides) style.Theme {
 	o := light
 	o.Dark = &dark
 	o.FontBody = FontStack
-	o.FontHeading = FontStack
+	o.FontHeading = DisplayStack
+	// The kit sets rail labels and counts in the mono face; the site has
+	// no code to show, so they read in the body face.
+	o.FontMono = FontStack
+	o.RadiusSm, o.RadiusMd, o.RadiusLg = 6, 10, 18
 
 	t := uitheme.Default(o)
 	t.Name = "lotus"
+	t.Layout.PageWidth.Value = "76rem"
+	t.Layout.HeaderHeight.Value = "68px"
+	t.Knobs = map[string]string{
+		"ui-section-heading-size":     "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)",
+		"ui-section-heading-weight":   "800",
+		"ui-section-heading-tracking": "-0.01em",
+	}
 
 	// Secondary buttons sit on the soft fill of their palette.
 	t.Colors.Secondary.Value = light.SurfaceSoft

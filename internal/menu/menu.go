@@ -67,9 +67,12 @@ type Item struct {
 	Description string `json:"description,omitempty"`
 	// Kinds lists the varieties of a dish sold under one title and price
 	// (the cookies: chocolate chip, oatmeal), each with its ingredients.
-	Kinds         []Kind   `json:"kinds,omitempty"`
-	Dietary       []string `json:"dietary,omitempty"`
-	CopyPreserved bool     `json:"copyPreserved,omitempty"`
+	Kinds   []Kind   `json:"kinds,omitempty"`
+	Dietary []string `json:"dietary,omitempty"`
+	// DietaryNote limits the dietary marks to one choice of the dish:
+	// "with tofu" reads "Gluten-free with tofu" wherever the mark shows.
+	DietaryNote   string `json:"dietaryNote,omitempty"`
+	CopyPreserved bool   `json:"copyPreserved,omitempty"`
 }
 
 // Kind is one variety of an Item.
@@ -194,6 +197,9 @@ func GoSource(m *Menu) ([]byte, error) {
 					codes[i] = q(d)
 				}
 				fmt.Fprintf(&b, ", Dietary: []string{%s}", strings.Join(codes, ", "))
+			}
+			if it.DietaryNote != "" {
+				fmt.Fprintf(&b, ", DietaryNote: %s", q(it.DietaryNote))
 			}
 			if it.CopyPreserved {
 				b.WriteString(", CopyPreserved: true")

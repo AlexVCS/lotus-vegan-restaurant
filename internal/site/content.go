@@ -23,44 +23,61 @@ var deliveryServices = []Service{
 const (
 	instagramURL  = "https://www.instagram.com/lotusveganpinellas/"
 	facebookURL   = "https://www.facebook.com/LotusVeg/"
+	tiktokURL     = "https://www.tiktok.com/@lotusveganrestaurant"
 	directionsURL = "https://www.google.com/maps/search/?api=1&query=Lotus+Vegan+Restaurant+6575+Park+Blvd+N+Pinellas+Park+FL+33781"
 )
 
-// Dish is one photo in the "Our food" gallery: the restaurant's own
-// Instagram photography.
-type Dish struct {
-	Name, Note, Alt, Src, Href string
-	Width, Height              int
-	// Label is the link's accessible name.
-	Label string
+// buffetPrice is one line of the Sunday buffet's prices, from the
+// restaurant's flyer.
+type buffetPrice struct{ Who, Price string }
+
+var buffetPrices = []buffetPrice{
+	{Who: "Adults", Price: "$24.99"},
+	{Who: "Kids 5–14", Price: "$14.99"},
+	{Who: "Under 5", Price: "Free"},
 }
 
-var dishes = []Dish{
-	{Name: "Raw Pasta", Note: "Zucchini noodles · No. 21", Src: "/assets/instagram-raw-pasta.webp", Width: 1080, Height: 1080,
-		Alt: "Raw zucchini pasta with tomato cashew sauce, fresh tomato and parsley", Href: "https://www.instagram.com/p/CukRMYsJ-Uh/?img_index=1",
-		Label: "Raw Pasta — view the post on Instagram (opens in a new tab)"},
-	{Name: "Natural Energy Drink", Note: "Watermelon · beet · ginger", Src: "/assets/instagram-energy-drink.webp", Width: 1080, Height: 1080,
-		Alt: "Fresh red watermelon, beet, ginger, lime and mint drink", Href: "https://www.instagram.com/lotusveganpinellas/p/DYs8TkDKP1K/",
-		Label: "Natural Energy Drink — view the post on Instagram (opens in a new tab)"},
-	{Name: "Portobello Noodle", Note: "Ginger sauce · No. 44", Src: "/assets/portobello-noodle.jpg", Width: 1067, Height: 800,
-		Alt: "Portobello noodle dish with vegetables in ginger sauce", Href: instagramURL,
-		Label: "Portobello Noodle — view Lotus Vegan on Instagram (opens in a new tab)"},
-	{Name: "Coffee Frappuccino", Note: "Iced & creamy", Src: "/assets/instagram-coffee-frappuccino.webp", Width: 1080, Height: 1080,
-		Alt: "Tall vegan coffee frappuccino against a deep green background", Href: "https://www.instagram.com/lotusveganpinellas/p/C_L7HpjpNYc/",
-		Label: "Coffee Frappuccino — view the post on Instagram (opens in a new tab)"},
-	{Name: "Garden Hot Pot", Note: "Tofu & vegetables · No. 30", Src: "/assets/instagram-garden-hot-pot.webp", Width: 1080, Height: 1080,
-		Alt: "Garden hot pot with tofu broth, fresh vegetables and rice noodles", Href: "https://www.instagram.com/p/Cp3oBuZJeG4/?img_index=1",
-		Label: "Garden Hot Pot — view the post on Instagram (opens in a new tab)"},
-	{Name: "Chocolate Milk", Note: "Vegan & chilled", Src: "/assets/instagram-chocolate-milk.webp", Width: 1080, Height: 1080,
-		Alt: "Iced vegan chocolate milk topped with chocolate foam", Href: "https://www.instagram.com/lotusveganpinellas/p/C_L7HpjpNYc/",
-		Label: "Vegan Chocolate Milk — view the post on Instagram (opens in a new tab)"},
-	{Name: "Vegan Cheese Sticks", Note: "Marinara · No. 9", Src: "/assets/instagram-vegan-cheese-sticks.webp", Width: 567, Height: 567,
-		Alt: "Golden vegan cheese sticks served with marinara sauce", Href: "https://www.instagram.com/p/Cr6TWAJpppp/?img_index=5",
-		Label: "Vegan Cheese Sticks — view the post on Instagram (opens in a new tab)"},
-	{Name: "Sesame Tofu", Note: "Teriyaki glaze · No. 74", Src: "/assets/instagram-sesame-tofu.webp", Width: 1080, Height: 1080,
-		Alt: "Glazed sesame tofu with brown rice, cucumber, lettuce and tomato", Href: "https://www.instagram.com/p/CvyDabRpjv7/?img_index=6",
-		Label: "Sesame Tofu — view the post on Instagram (opens in a new tab)"},
-	{Name: "Sugarcane Juice", Note: "Bright & naturally sweet", Src: "/assets/instagram-sugarcane-juice.webp", Width: 480, Height: 480,
-		Alt: "Bright green fresh sugarcane juice with cut cane", Href: "https://www.instagram.com/lotusveganpinellas/p/DM3TJ0_pfCB/",
-		Label: "Fresh Sugarcane Juice — view the post on Instagram (opens in a new tab)"},
+// menuBlurbs name a few dishes of each menu group, by slug, for the home
+// page's menu board. TestMenuBlurbs holds every group to one.
+var menuBlurbs = map[string]string{
+	"house-specials":                    "Pizza, lasagna, banh xeo crepe",
+	"appetizers":                        "Fresh rolls, wontons, vegan wings",
+	"raw-meals-and-salads":              "Raw pasta, raw taco, mango salad",
+	"noodle-soups":                      "Pho, bun hue, hot pots for two",
+	"subs-and-burgers":                  "Banh mi, burgers, paninis",
+	"fresh-wraps":                       "BBQ, portobello, vegan fish",
+	"stir-fried-noodles":                "Pad thai, crispy noodles, soba",
+	"lunch-special":                     "Rice combos, 11am–4pm",
+	"rice-dishes":                       "Curries, sesame tofu, fried rice",
+	"dim-sum":                           "Dumplings, taro buns, turnip cake",
+	"extra-sides":                       "Rice, fries, steamed veggies",
+	"beverages-fresh-juices-fruit-teas": "Green juice, passion fruit, lychee tea",
+	"beverages-fresh-smoothies":         "Mango, avocado, taro boba",
+	"additional-beverages":              "Vietnamese coffee, Thai tea, matcha",
+	"desserts":                          "Cheesecake, flan, sesame balls",
+}
+
+// Plate is one photo on the "Be Vegan, Make Peace" table: a dish or drink
+// in the restaurant's own photography. Name is its name on the menu, which
+// the plate's link searches for; Place is its seat at the table.
+type Plate struct {
+	Name, Alt, Src, Place string
+	Width, Height         int
+}
+
+var plates = []Plate{
+	{Name: "Portobello Noodle", Src: "/assets/portobello-noodle.jpg", Width: 1067, Height: 800, Place: HomeStyle.SeatPortobello(),
+		Alt: "Yellow noodles with mushrooms, broccoli and peppers in ginger sauce"},
+	{Name: "King’s Garden Hot Pot", Src: "/assets/instagram-garden-hot-pot.webp", Width: 1080, Height: 1080, Place: HomeStyle.SeatHotPot(),
+		Alt: "Hot pot with tofu in broth, fresh vegetables and rice noodles"},
+	{Name: "Sesame Tofu", Src: "/assets/instagram-sesame-tofu.webp", Width: 1080, Height: 1080, Place: HomeStyle.SeatTofu(),
+		Alt: "Glazed tofu under sesame seeds, with brown rice, cucumber, lettuce and tomato"},
+	{Name: "Raw Pasta", Src: "/assets/instagram-raw-pasta.webp", Width: 1080, Height: 1080, Place: HomeStyle.SeatPasta(),
+		Alt: "Raw zucchini noodles with tomato cashew sauce, fresh tomato and parsley"},
+	{Name: "Vegan Cheese Sticks", Src: "/assets/instagram-vegan-cheese-sticks.webp", Width: 567, Height: 567, Place: HomeStyle.SeatSticks(),
+		Alt: "Golden breaded sticks beside a dish of marinara"},
+	{Name: "Coffee Frappuccino", Src: "/assets/instagram-coffee-frappuccino.webp", Width: 1080, Height: 1080, Place: HomeStyle.SeatCoffee(),
+		Alt: "Tall blended iced coffee topped with foam"},
+	{Name: "Vegan Chocolate Milk", Src: "/assets/instagram-chocolate-milk.webp", Width: 1080, Height: 1080, Place: HomeStyle.SeatMilk(),
+		Alt: "Iced chocolate milk with chocolate foam and a striped straw"},
 }

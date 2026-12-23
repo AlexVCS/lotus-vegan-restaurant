@@ -38,13 +38,22 @@
   gap: var(--spacing-md);
   flex-shrink: 0;
   color: var(--color-text);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--tracking-snug);
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 5.4vw, var(--text-2xl));
+  font-weight: var(--font-weight-display);
+  white-space: nowrap;
   text-decoration: none;
 }
 /* The mark is the app's own logo, passed in as Config.Mark; it draws
    in the theme's primary colour. */
-.mark { display: flex; color: var(--color-primary); }
+.mark {
+  display: flex;
+  overflow: hidden;
+  /* The full mark from 380px up, nothing below: the narrowest phones need
+     the room for the buttons. */
+  max-inline-size: clamp(0px, (100vw - 379px) * 99, 2rem);
+  color: var(--color-primary);
+}
 
 .links {
   display: flex;
@@ -58,8 +67,13 @@
   text-decoration: none;
   transition: color var(--duration-fast) var(--easing-ease-out);
 }
-.links a:hover,
-.links a[aria-current="page"] { color: var(--color-text); }
+.links a:hover { color: var(--color-text); }
+.links a[aria-current="page"] {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke-thick);
+  text-underline-offset: 0.4em;
+}
 
 .end {
   display: flex;
@@ -68,13 +82,9 @@
   margin-inline-start: auto;
 }
 
-/* The delivery services: a row of icon buttons beside the theme toggle,
-   moved into the phone menu below the md breakpoint. */
-.order {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
+.bar-cta { flex-shrink: 0; }
+
+/* The delivery services, in the phone menu. */
 .panel-order {
   display: flex;
   flex-direction: column;
@@ -209,9 +219,8 @@
 }
 
 @media (--below-md) {
-  .bar { gap: var(--spacing-md); }
-  .links,
-  .order,
-  .bar-cta { display: none; }
+  .bar,
+  .end { gap: var(--spacing-sm); }
+  .links { display: none; }
   .menu { display: block; }
 }
