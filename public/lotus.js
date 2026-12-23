@@ -28,6 +28,15 @@
     window.__gofastr?._pushURL?.(url.pathname + url.search, { replace: true });
   });
 
+  // The home page used to hold the whole menu; its bookmarks to a category
+  // ("/#menu-appetizers") or the allergy note now belong to the menu page.
+  const old = location.hash.slice(1);
+  if (location.pathname === "/" && /^(menu-|allergy-note$)/.test(old)) {
+    window.addEventListener("load", () => {
+      if (!document.getElementById(old)) window.__gofastr?.navigate?.("/menu#" + old, { replace: true });
+    });
+  }
+
   // A link to a dish ("/menu#dish-raw-pasta") marks it on the menu and moves
   // the focus there. Scrolling to it is the browser's and GoFastr's part.
   const pick = () => {

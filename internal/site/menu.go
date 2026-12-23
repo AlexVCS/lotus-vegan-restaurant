@@ -7,6 +7,7 @@ import (
 	"github.com/DonaldMurillo/gofastr/core-ui/html"
 	"github.com/DonaldMurillo/gofastr/core/render"
 	ui "github.com/DonaldMurillo/gofastr/framework/ui"
+	"github.com/DonaldMurillo/gofastr/framework/uihost"
 
 	"github.com/AlexVCS/lotus-vegan/internal/menuview"
 )
@@ -15,6 +16,12 @@ import (
 // band, then the whole menu on paper. The query string holds the search,
 // so a filtered menu can be linked and shared.
 type MenuScreen struct{ component.ContextOnly }
+
+// ScreenSEO names the page where its link is shared.
+func (s *MenuScreen) ScreenSEO(context.Context) uihost.SEO {
+	return uihost.SEO{OG: &uihost.OG{Title: "Menu · Lotus Vegan Restaurant",
+		Description: "The full vegan menu with prices. Search it, or show only gluten-free or soy-free choices."}}
+}
 
 func (s *MenuScreen) RenderCtx(ctx context.Context) render.HTML {
 	q := menuview.ParseQuery(render.RequestQuery(ctx))

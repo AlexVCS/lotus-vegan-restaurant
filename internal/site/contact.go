@@ -8,11 +8,18 @@ import (
 	"github.com/DonaldMurillo/gofastr/core-ui/html"
 	"github.com/DonaldMurillo/gofastr/core/render"
 	ui "github.com/DonaldMurillo/gofastr/framework/ui"
+	"github.com/DonaldMurillo/gofastr/framework/uihost"
 )
 
 // ContactScreen is the contact page: the phones, the address and the
 // hours. There is no online form: nothing would receive the message.
 type ContactScreen struct{ component.ContextOnly }
+
+// ScreenSEO names the page where its link is shared.
+func (s *ContactScreen) ScreenSEO(context.Context) uihost.SEO {
+	return uihost.SEO{OG: &uihost.OG{Title: "Contact · Lotus Vegan Restaurant",
+		Description: "Phone numbers, address and hours for Lotus Vegan in Pinellas Park, Florida."}}
+}
 
 func (s *ContactScreen) RenderCtx(ctx context.Context) render.HTML {
 	return ui.Themed(limeBand, page(

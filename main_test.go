@@ -206,3 +206,49 @@ func TestPlateLinksLand(t *testing.T) {
 		}
 	}
 }
+
+// TestOldAddresses holds the file addresses of the site before
+// this one to the pages that replaced them.
+func TestOldAddresses(t *testing.T) {
+	srv := httptest.NewServer(buildApp().Router())
+	defer srv.Close()
+	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+
+	for path, want := range map[string]string{
+		"/index.html":         "/",
+		"/menu/":              "/menu",
+		"/menu/?q=pho":        "/menu?q=pho",
+		"/menu/index.html":    "/menu",
+		"/contact/":           "/contact",
+		"/contact/index.html": "/contact",
+	} {
+		res, err := client.Get(srv.URL + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if got := res.Header.Get("Location"); res.StatusCode != http.StatusMovedPermanently || got != want {
+			t.Errorf("GET %s = %d to %q, want 301 to %q", path, res.StatusCode, got, want)
+		}
+	}
+	if code, _ := get(t, srv, "/menu/nope"); code != http.StatusNotFound {
+		t.Errorf("GET /menu/nope = %d, want 404", code)
+	}
+}
+
+// TestSharedLinksNameTheirPage checks the title a shared link shows.
+func TestSharedLinksNameTheirPage(t *testing.T) {
+	srv := httptest.NewServer(buildApp().Router())
+	defer srv.Close()
+
+	for path, title := range map[string]string{
+		"/":        "Lotus Vegan Restaurant",
+		"/menu":    "Menu · Lotus Vegan Restaurant",
+		"/contact": "Contact · Lotus Vegan Restaurant",
+	} {
+		_, body := get(t, srv, path)
+		if n := strings.Count(body, `property="og:title"`); n != 1 || !strings.Contains(body, `content="`+title+`"`) {
+			t.Errorf("GET %s: %d og:title tags, want one reading %q", path, n, title)
+		}
+	}
+}

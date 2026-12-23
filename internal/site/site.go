@@ -35,7 +35,7 @@ const (
 	siteName        = "Lotus Vegan"
 	siteDescription = "Lotus Vegan Restaurant serves fully vegan Vietnamese and Asian comfort food in Pinellas Park, Florida. Call for pickup, order delivery, or come to the all-you-can-eat buffet every Sunday."
 	// assetVersion busts caches for the favicons and the site script.
-	assetVersion = "lv-20261222-3"
+	assetVersion = "lv-20261222-4"
 )
 
 // New declares the site: theme, layout and screens.
